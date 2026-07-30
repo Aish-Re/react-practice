@@ -24,6 +24,10 @@ function Users() {
         try{
             const response = await fetch("https://jsonplaceholder.typicode.com/users");
 
+            if (!response.ok) {
+                throw new Error("Failed to fetch the users");
+            }
+
             const result = await response.json();
 
             setUsers(result);
@@ -50,8 +54,8 @@ function Users() {
         )
     }
 
-    const FilteredName = users.filter(user => 
-        user.name.toLowerCase().includes(search.toLowerCase())
+    const FilteredName = users.filter(
+        user => user.name.toLowerCase().includes(search.toLowerCase())
     );
 
     const SortedName = [...FilteredName].sort((a,b) => a.name.localeCompare(b.name))
@@ -71,7 +75,7 @@ function Users() {
 
                 {FilteredName.length === 0 ? <p>No results found</p> : 
                     (SortedName.map(user => (
-                        <div className="display" key={user.id}>
+                        <div key={user.id}>
                             <h3>{user.name}</h3>
                         </div>
                     )))}
@@ -82,3 +86,4 @@ function Users() {
 }
 
 export default Users;
+
