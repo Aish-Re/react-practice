@@ -74,6 +74,28 @@ function Users() {
             setUsers(updatedUsers);
         }
     }
+
+    async function editUser(id : number) {
+        const newName = prompt("Enter the Name : ");
+
+        if (!newName)
+            return;
+        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,{
+            method : "PATCH",
+            body : JSON.stringify({
+                name : newName
+            })
+        });
+
+        if (response.ok){
+            const editedUsers = users.map(user => {
+                if (user.id === id)
+                    return {...user, name : newName}
+                return user;
+            })
+            setUsers(editedUsers);
+        }
+    }
     
 
     return (
@@ -94,6 +116,7 @@ function Users() {
                     (currentUsers.map(user => (
                         <div key={user.id}>
                             <h3>{user.name}</h3> 
+                            <button onClick={() => {editUser(user.id)}}>Edit</button>
                             <button onClick={() => {deleteUser(user.id)}}>X</button>
                         </div>
                     )))}
