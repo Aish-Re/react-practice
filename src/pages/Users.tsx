@@ -8,13 +8,10 @@ interface User {
 
 function Users() {
     const [users, setUsers] = useState<User[]>([]);
-
     const [loadingState, setLoadingState] = useState(true);
-
     const [error, setError] = useState("");
-
     const [search, setSearch] = useState("");
-
+    const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
         fetchUsers();
@@ -54,33 +51,53 @@ function Users() {
         )
     }
 
-    const FilteredName = users.filter(
+    const FilteredUsers = users.filter(
         user => user.name.toLowerCase().includes(search.toLowerCase())
     );
 
-    const SortedName = [...FilteredName].sort((a,b) => a.name.localeCompare(b.name))
+    const SortedUsers = [...FilteredUsers].sort((a,b) => a.name.localeCompare(b.name));
+
+    const usersPerPage = 3;
+    const lastIndex = usersPerPage * currentPage;
+    const firstIndex = lastIndex - usersPerPage;
+    const currentUsers = SortedUsers.slice(firstIndex, lastIndex);
     
+    const totalPages = Math.ceil(users.length / usersPerPage) 
 
     return (
         <section>
             <div>
-                <input
+                <input 
                     type="text"
                     placeholder="Search Users..." 
-                    onChange={(e) => {setSearch(e.target.value)}}
-                 />
+                    onChange={(e) => {
+                        setSearch(e.target.value);
+                        setCurrentPage(1);
+                    }}
+                />
             </div>
         
             <div>
-
-                {FilteredName.length === 0 ? <p>No results found</p> : 
-                    (SortedName.map(user => (
+                {FilteredUsers.length === 0 ? <p>No results found</p> : 
+                    (currentUsers.map(user => (
                         <div key={user.id}>
                             <h3>{user.name}</h3>
                         </div>
                     )))}
-
             </div>
+
+            <div>
+                <button 
+                    onClick={() => setCurrentPage(currentPage-1)}
+                    disabled = {currentPage === 1}
+                >Prev</button>
+
+                <button 
+                    onClick={() => setCurrentPage(currentPage+1)}
+                    disabled = {currentPage === 4}
+                >Next</button>
+            </div>
+
         </section>
     );
 }
