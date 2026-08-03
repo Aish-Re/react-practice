@@ -62,7 +62,19 @@ function Users() {
     const firstIndex = lastIndex - usersPerPage;
     const currentUsers = SortedUsers.slice(firstIndex, lastIndex);
     
-    const totalPages = Math.ceil(users.length / usersPerPage) 
+    const totalPages = Math.ceil(FilteredUsers.length / usersPerPage);
+
+    async function deleteUser(id:number) {
+        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,{
+            method : "DELETE"
+        });
+
+        if (response.ok) {
+            const updatedUsers = users.filter(user => user.id !== id);
+            setUsers(updatedUsers);
+        }
+    }
+    
 
     return (
         <section>
@@ -81,12 +93,13 @@ function Users() {
                 {FilteredUsers.length === 0 ? <p>No results found</p> : 
                     (currentUsers.map(user => (
                         <div key={user.id}>
-                            <h3>{user.name}</h3>
+                            <h3>{user.name}</h3> 
+                            <button onClick={() => {deleteUser(user.id)}}>X</button>
                         </div>
                     )))}
             </div>
 
-            <div>
+            <div className="buttons-prev-next">
                 <button 
                     onClick={() => setCurrentPage(currentPage-1)}
                     disabled = {currentPage === 1}
@@ -94,7 +107,7 @@ function Users() {
 
                 <button 
                     onClick={() => setCurrentPage(currentPage+1)}
-                    disabled = {currentPage === 4}
+                    disabled = {currentPage === totalPages}
                 >Next</button>
             </div>
 
