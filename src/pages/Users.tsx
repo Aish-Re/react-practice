@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 interface User {
     id : number;
     name : string;
     email : string;
+    phone : string
 }
 
 function Users() {
@@ -115,7 +117,9 @@ function Users() {
                 {FilteredUsers.length === 0 ? <p>No results found</p> : 
                     (currentUsers.map(user => (
                         <div key={user.id}>
-                            <h3>{user.name}</h3> 
+                            <Link to = {`users/${user.id}`}>
+                                <h3>{user.name}</h3> 
+                            </Link>
                             <button onClick={() => {editUser(user.id)}}>Edit</button>
                             <button onClick={() => {deleteUser(user.id)}}>X</button>
                         </div>
