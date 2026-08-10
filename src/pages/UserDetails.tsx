@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 interface User {
     id : number;
@@ -13,6 +13,7 @@ function UserDetails() {
     const { id } = useParams();
     const [loadingState, setLoadingState] = useState(true);
     const [error, setError] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetchUser();
@@ -55,6 +56,8 @@ function UserDetails() {
             <p>Email : {user.email}</p>
             <p>ID : {user.id}</p>
             <p>Phone : {user.phone}</p>
+
+            <button onClick={()=> navigate("/")}>Back To Users</button>
         </div>
     );
 }
