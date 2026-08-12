@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 interface User {
     id : number;
@@ -21,15 +22,9 @@ function Users() {
 
     async function fetchUsers() {
         try{
-            const response = await fetch("https://jsonplaceholder.typicode.com/users");
+            const response = await axios.get("https://jsonplaceholder.typicode.com/users");
 
-            if (!response.ok) {
-                throw new Error("Failed to fetch the users");
-            }
-
-            const result = await response.json();
-
-            setUsers(result);
+            setUsers(response.data);
         }
         catch(error){
             setError("Failed to load users");
@@ -67,29 +62,30 @@ function Users() {
     const totalPages = Math.ceil(FilteredUsers.length / usersPerPage);
 
     async function deleteUser(id:number) {
-        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,{
-            method : "DELETE"
-        });
+        try{
+            await axios.delete(`https://jsonplaceholder.typicode.com/users/${id}`);
 
-        if (response.ok) {
             const updatedUsers = users.filter(user => user.id !== id);
             setUsers(updatedUsers);
         }
-    }
+        catch(error){
+            setError("Failed to delete users");
+        }
+    };
 
     async function editUser(id : number) {
         const newName = prompt("Enter the Name : ");
 
         if (!newName)
             return;
-        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`,{
-            method : "PATCH",
-            body : JSON.stringify({
+        
+        try{
+            await axios.patch(`https://jsonplaceholder.typicode.com/users/${id}`,
+            {
                 name : newName
-            })
-        });
+            }
+            );
 
-        if (response.ok){
             const editedUsers = users.map(user => {
                 if (user.id === id)
                     return {...user, name : newName}
@@ -97,6 +93,11 @@ function Users() {
             })
             setUsers(editedUsers);
         }
+
+        catch(error){
+            setError("Failed to edit users")
+        }
+
     }
     
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import axios from "axios";
 
 interface User {
     id : number;
@@ -21,14 +22,8 @@ function UserDetails() {
 
     async function fetchUser() {
         try{
-            const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
-
-            if (!response.ok) {
-                throw new Error("Failed to fetch users")
-            }
-
-            const result = await response.json();
-            setUser(result);
+            const response = await axios.get(`https://jsonplaceholder.typicode.com/users/${id}`);
+            setUser(response.data);
         }
         catch(error){
             setError("Failed to load users");
