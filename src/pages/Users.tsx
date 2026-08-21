@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 interface User {
@@ -10,6 +10,7 @@ interface User {
 }
 
 function Users() {
+    const navigate = useNavigate();
     const [users, setUsers] = useState<User[]>([]);
     const [loadingState, setLoadingState] = useState(true);
     const [error, setError] = useState("");
@@ -113,6 +114,11 @@ function Users() {
                     }}
                 />
             </div>
+
+            <div className="button-add">
+                <button onClick={() => navigate("/users/add")}>Add User</button>
+            </div>
+
         
             <div>
                 {FilteredUsers.length === 0 ? <p>No results found</p> : 
