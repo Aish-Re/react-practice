@@ -9,7 +9,7 @@ function AddUser(){
         email : "",
         id : "",
         phone : ""
-    });
+    }); 
 
     function handleChange(e : React.ChangeEvent<HTMLInputElement>){
         setFormData({...formData,[e.target.name] : e.target.value})
